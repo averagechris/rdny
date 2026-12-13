@@ -68,7 +68,7 @@
       '';
     ciSort = system:
       mkToolApp system "ci-sort" [(pkgsFor system).cargo (pkgsFor system).cargo-sort] ''
-        cargo sort --workspace --check
+        cargo sort --check
       '';
     ciSmoke = system:
       mkToolApp system "ci-smoke" [(pkgsFor system).bash (pkgsFor system).coreutils (pkgsFor system).gnugrep (pkgsFor system).python3] ''
