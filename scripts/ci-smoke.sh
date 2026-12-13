@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # CI wrapper for browser-backed packaged-binary smoke coverage.
-# SourceHut runs this on Linux x86_64 with .#rdny-bundled so Chromium and
+# Run this on Linux x86_64 with .#rdny-bundled so Chromium and
 # ffmpeg are pinned by the Nix flake instead of ambient image packages.
 
 set -euo pipefail
@@ -81,8 +81,5 @@ else
   printf 'ci-smoke: PASS; artifacts in %s\n' "$RDNY_SMOKE_WORKDIR"
 fi
 
-# Deliberately exit success so SourceHut proceeds to ci-smoke-gate. Smoke
-# evidence is retained in the always-addressable task log; directory artifact
-# uploads are intentionally avoided because the provider rejects them
-# inconsistently for this browser-backed job.
+# The separate ci-smoke-gate step checks the recorded status.
 exit 0

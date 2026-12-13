@@ -5,8 +5,8 @@ edition = "2024"
 description = "Chrome automation CLI in Rust, deeply inspired by simonw/rodney"
 authors = ["Christopher Cummings"]
 license = "MIT"
-repository = "https://git.sr.ht/~averagechris/rdny"
-homepage = "https://git.sr.ht/~averagechris/rdny"
+repository = "https://github.com/averagechris/rdny"
+homepage = "https://github.com/averagechris/rdny"
 readme = "README.md"
 categories = ["command-line-utilities"]
 

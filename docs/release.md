@@ -15,6 +15,16 @@ the build to the annotated tag object and its peeled commit. A green workflow
 means only that all six files are ready; an operator must publish the four
 archive and checksum files and refresh the website manually.
 
+## Browser smoke
+
+Before tagging, run both commands on x86_64 Linux. The first saves evidence
+in `smoke-artifacts/` even on failure. The second checks the recorded result.
+
+```bash
+nix run .#ci-smoke -- "$(nix build --no-link --print-out-paths .#rdny-bundled)/bin/rdny"
+nix run .#ci-smoke-gate
+```
+
 ## Commands
 
 ```bash
@@ -165,13 +175,6 @@ gh workflow run pages.yml --repo averagechris/averagechris.github.io \
 Do not undraft until all four remote assets compare byte-for-byte. After the
 site workflow is green, verify its live release label, download URLs, and both
 displayed checksums against the sidecars.
-
-## Historical SourceHut releases
-
-SourceHut release artifacts and `builds/release-linux-x86_64.yml` are archival
-for tags published before this migration. Do not dual-publish new tags and do
-not submit that manifest for a new release. Historical source and artifacts
-remain at <https://git.sr.ht/~averagechris/rdny>.
 
 ## Notes
 
