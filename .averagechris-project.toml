@@ -4,7 +4,6 @@
 name = "rdny"
 description = "Chrome automation CLI in Rust, deeply inspired by simonw/rodney"
 pages_subdir = "rdny"
-srht_repo = "rdny"
 artifact_prefix = "rdny"
 binaries = ["rdny"]
 version_file = "Cargo.toml"

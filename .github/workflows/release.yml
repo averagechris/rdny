@@ -54,7 +54,7 @@ jobs:
     needs: validate
     permissions:
       contents: read
-    uses: averagechris/fleet/.github/workflows/release.yml@fd9495913d763251b3c35f195a48473ce184f484
+    uses: averagechris/fleet/.github/workflows/release.yml@57f61be30619a89c932f7b0aeb80214b91c690d0
     with:
       tag: ${{ needs.validate.outputs.tag }}
       platforms: '[{"name":"aarch64-darwin","runner":"macos-26"},{"name":"x86_64-linux","runner":"ubuntu-24.04"}]'

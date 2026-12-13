@@ -13,16 +13,13 @@ Bundled Agent Skills are discoverable with `rdny skills list`, `rdny skills show
 ## Installation
 
 rdny currently builds through the Nix flake for `x86_64-linux`,
-`aarch64-linux`, `x86_64-darwin`, and `aarch64-darwin`. SourceHut CI currently
-runs Linux x86_64 jobs for the full check and browser-smoke path and evaluates
-all four system outputs. Native aarch64 and Darwin CI runners are not currently
-part of the automatic build matrix.
+`aarch64-linux`, `x86_64-darwin`, and `aarch64-darwin`.
 
 The most reproducible install path is Nix:
 
 ```sh
-nix run git+https://git.sr.ht/~averagechris/rdny -- --help
-nix profile install git+https://git.sr.ht/~averagechris/rdny#rdny
+nix run github:averagechris/rdny -- --help
+nix profile install github:averagechris/rdny#rdny
 ```
 
 Release artifacts contain `rdny`, `README.md`, `CHANGELOG.md`, and `LICENSE`.
@@ -47,7 +44,7 @@ target/release/rdny --help
 ```
 
 rdny needs a Chrome/Chromium-compatible browser for commands that launch or
-inspect pages. Browser-backed CI currently uses Nixpkgs `ungoogled-chromium` on
+inspect pages. The bundled smoke check uses Nixpkgs `ungoogled-chromium` on
 Linux x86_64; local development has also been smoke-tested with Helium on macOS.
 Other Chrome/Chromium-compatible builds should work through the Chrome DevTools
 Protocol, but are not yet part of the automated support matrix. Video export
@@ -57,9 +54,7 @@ described below.
 
 The smoke wrapper records status and evidence, prints captured smoke logs inline
 on failure, exits successfully, and lets a following gate task fail the build
-from the recorded status. Smoke evidence is retained in the SourceHut task log;
-the provider's directory-artifact upload is not used because it is unreliable for
-this browser-backed job.
+from the recorded status.
 
 ## Quickstart
 
@@ -569,10 +564,11 @@ an empty `@` whose parent, local `main`, and `main@origin` agree. The release
 validates the prepared tree, including the packaged CLI/help/skill contract,
 then atomically publishes `main` and its annotated tag. A read-only GitHub
 Actions workflow builds the unbundled CLI archive and checksum for
-`aarch64-darwin` and `x86_64-linux`; browser smoke remains a separate CI gate.
+`aarch64-darwin` and `x86_64-linux`. Run the [browser smoke check](docs/release.md#browser-smoke)
+manually before releasing; the tag workflow does not run it.
 Follow [docs/release.md](docs/release.md) to verify identities and checksums,
 publish the four assets as a draft release, byte-verify them, undraft, and
-refresh Pages. Historical SourceHut releases remain available but are archival.
+refresh Pages.
 
 The shared release interface comes from
 the SHA-pinned `github:averagechris/fleet` `lib.fleet.presets.rust` preset.

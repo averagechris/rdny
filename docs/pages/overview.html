@@ -13,7 +13,7 @@
   </style>
 </head>
 <body>
-  <p class="nav"><a href="https://averagechris.srht.site/">~averagechris</a> / <a href="index.html">rdny</a> / overview</p>
+  <p class="nav"><a href="https://averagechris.github.io/">~averagechris</a> / <a href="index.html">rdny</a> / overview</p>
 
     <h1>rdny</h1>
     <p class="lede">Chrome automation CLI in Rust, deeply inspired by simonw/rodney</p>
@@ -24,12 +24,12 @@
     </ul>
 
     <h2>Installation</h2>
-    <p>rdny builds through the Nix flake for <code>x86_64-linux</code>, <code>aarch64-linux</code>, <code>x86_64-darwin</code>, and <code>aarch64-darwin</code>. SourceHut CI builds and browser-smokes Linux x86_64 and evaluates all four system outputs. Native aarch64 and Darwin runners are not currently part of the automatic build matrix.</p>
+    <p>rdny builds through the Nix flake for <code>x86_64-linux</code>, <code>aarch64-linux</code>, <code>x86_64-darwin</code>, and <code>aarch64-darwin</code>.</p>
     <p>Release tarballs are Nix release outputs for matching Nix systems, not yet promised as portable binaries for non-Nix hosts. Verify and inspect them with:</p>
     <pre><code>sha256sum -c rdny-v0.1.0-x86_64-linux.tar.gz.sha256
 tar -xzf rdny-v0.1.0-x86_64-linux.tar.gz
 rdny-v0.1.0-x86_64-linux/rdny --version</code></pre>
-    <p>With Nix, use <code>nix run git+https://git.sr.ht/~averagechris/rdny -- --help</code> or <code>nix profile install git+https://git.sr.ht/~averagechris/rdny#rdny</code>. From source, enter <code>nix develop</code> and run <code>cargo build --release</code>.</p>
+    <p>With Nix, use <code>nix run github:averagechris/rdny -- --help</code> or <code>nix profile install github:averagechris/rdny#rdny</code>. From source, enter <code>nix develop</code> and run <code>cargo build --release</code>.</p>
 
     <h2>Quickstart</h2>
     <pre><code>rdny start

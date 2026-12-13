@@ -8,7 +8,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    fleet.url = "github:averagechris/fleet/fd9495913d763251b3c35f195a48473ce184f484";
+    fleet.url = "github:averagechris/fleet/57f61be30619a89c932f7b0aeb80214b91c690d0";
   };
 
   outputs = {
@@ -30,11 +30,9 @@
       fleet.lib.fleet.presets.rust {
         pkgs = pkgsFor system;
         inherit self;
-        srhtPackage = fleet.packages.${system}.srht;
         pname = "rdny";
         binaries = ["rdny"];
         subdir = "rdny";
-        srhtRepo = "rdny";
         releaseBackend = "github";
         versionMode = "package";
         versionFile = "Cargo.toml";
@@ -254,25 +252,23 @@
       pkgs = pkgsFor system;
     in {
       default = pkgs.mkShell {
-        packages = with pkgs;
-          [
-            alejandra
-            cargo
-            cargo-audit
-            cargo-deny
-            cargo-machete
-            cargo-outdated
-            cargo-sort
-            clippy
-            direnv
-            jujutsu
-            nixd
-            rust-analyzer
-            rustc
-            rustfmt
-            sccache
-          ]
-          ++ [fleet.packages.${system}.srht];
+        packages = with pkgs; [
+          alejandra
+          cargo
+          cargo-audit
+          cargo-deny
+          cargo-machete
+          cargo-outdated
+          cargo-sort
+          clippy
+          direnv
+          jujutsu
+          nixd
+          rust-analyzer
+          rustc
+          rustfmt
+          sccache
+        ];
       };
     });
 

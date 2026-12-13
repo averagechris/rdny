@@ -13,7 +13,7 @@
       </style>
     </head>
     <body>
-      <p class="nav"><a href="https://averagechris.srht.site/">~averagechris</a> / <a href="index.html">rdny</a> / examples</p>
+      <p class="nav"><a href="https://averagechris.github.io/">~averagechris</a> / <a href="index.html">rdny</a> / examples</p>
 
         <h1>rdny examples</h1>
         <p class="lede">Current workflows using the packaged <code>rdny</code> binary.</p>
@@ -28,15 +28,15 @@ rdny screenshot example.png
 rdny stop</code></pre>
 
         <h2>Build or run with Nix</h2>
-        <pre><code>nix run git+https://git.sr.ht/~averagechris/rdny -- --help
-nix build git+https://git.sr.ht/~averagechris/rdny#rdny
+        <pre><code>nix run github:averagechris/rdny -- --help
+nix build github:averagechris/rdny#rdny
 ./result/bin/rdny --version</code></pre>
 
         <h2>Use pinned browser and ffmpeg on Linux/Nix</h2>
-        <pre><code>nix run git+https://git.sr.ht/~averagechris/rdny#rdny-bundled -- start
-nix run git+https://git.sr.ht/~averagechris/rdny#rdny-bundled -- open https://example.com
-nix run git+https://git.sr.ht/~averagechris/rdny#rdny-bundled -- screenshot example.png
-nix run git+https://git.sr.ht/~averagechris/rdny#rdny-bundled -- stop</code></pre>
+        <pre><code>nix run github:averagechris/rdny#rdny-bundled -- start
+nix run github:averagechris/rdny#rdny-bundled -- open https://example.com
+nix run github:averagechris/rdny#rdny-bundled -- screenshot example.png
+nix run github:averagechris/rdny#rdny-bundled -- stop</code></pre>
 
         <h2>Connect to a browser you launched</h2>
         <pre><code>open -na "Google Chrome" --args --remote-debugging-port=9333 --user-data-dir=/tmp/rdny-chrome

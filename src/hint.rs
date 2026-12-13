@@ -10,7 +10,7 @@
 //! ```
 
 /// Base URL for evergreen docs pages referenced from hints.
-pub const DOCS_BASE: &str = "https://averagechris.srht.site/wiki";
+pub const DOCS_BASE: &str = "https://averagechris.github.io/wiki";
 
 /// Build an error carrying the diagnostic/action/docs layering.
 pub fn hint_error(
