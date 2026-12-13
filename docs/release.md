@@ -6,7 +6,7 @@ and validates the release commit, then atomically publishes `main` and its
 annotated `vX.Y.Z` tag to `averagechris/rdny`. The tag starts the thin caller
 in `.github/workflows/release.yml`; the SHA-pinned fleet workflow builds:
 
-- `aarch64-darwin` on `macos-14`
+- `aarch64-darwin` on `macos-26`
 - `x86_64-linux` on `ubuntu-24.04`
 
 Each platform contributes an archive, checksum, and `release-identity-<platform>`
